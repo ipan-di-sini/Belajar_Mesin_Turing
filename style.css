@@ -1,0 +1,358 @@
+/* ===== VARIABEL & RESET ===== */
+:root {
+  --primary: #1bec08;
+  --primary-dark: #08fa00;
+  --secondary: #10b981;
+  --dark-bg: #0f172a;
+  --dark-container: #1e293b;
+  --darker-bg: #0a0f1c;
+  --text-light: #f8fafc;
+  --text-gray: #cbd5e1;
+  --border-color: #334155;
+  --success: #22c55e;
+  --warning: #eab308;
+  --error: #ef4444;
+}
+
+/* Reset margin dan padding untuk semua elemen */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== STYLE DASAR ===== */
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, var(--dark-bg) 0%, var(--darker-bg) 100%);
+  min-height: 100vh;
+  padding: 20px;
+  color: var(--text-light);
+  line-height: 1.6; /* Jarak antar baris */
+}
+
+/* Container utama untuk seluruh konten */
+.container {
+  max-width: 900px;
+  margin: 0 auto; /* Tengah secara horizontal */
+  background: var(--dark-container);
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.3),
+    /* Bayangan luar */ 0 5px 10px rgba(0, 0, 0, 0.2); /* Bayangan dalam */
+  border: 1px solid var(--border-color);
+}
+
+/* ===== STYLE TIPOGRAFI */
+h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 2.2rem;
+  background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+  -webkit-background-clip: text; /* Klip background hanya untuk teks */
+  -webkit-text-fill-color: transparent; /* Buat teks transparan */
+  background-clip: text;
+  padding-bottom: 10px;
+}
+
+h3.log-title {
+  margin: 25px 0 15px 0;
+  font-size: 1.4rem;
+  color: var(--text-light);
+  display: flex;
+  align-items: center;
+  gap: 10px; /* Jarak antara emoji dan teks */
+}
+
+h3.log-title::before {
+  content: "📋"; /* Emoji clipboard */
+  font-size: 1.2rem;
+}
+
+/* ===== STYLE INPUT ===== */
+.input-group {
+  margin-bottom: 25px;
+  position: relative;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: var(--text-light);
+  font-size: 1.1rem;
+  transition: color 0.3s ease; /* Animasi perubahan warna */
+}
+
+.input-group:hover label {
+  color: var(--primary); /* Ubah warna label saat hover */
+}
+
+input {
+  width: 100%;
+  padding: 15px 20px;
+  border-radius: 12px;
+  border: 2px solid var(--border-color);
+  font-size: 16px;
+  background: rgba(15, 23, 42, 0.7); /* Background semi-transparan */
+  color: var(--text-light);
+  transition: all 0.3s ease; /* Animasi untuk semua properti */
+}
+
+input:focus {
+  outline: none; /* Hapus outline default */
+  border-color: var(--primary); /* Ubah warna border saat fokus */
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2); /* Efek glow */
+  background: rgba(15, 23, 42, 0.9); /* Background lebih gelap saat fokus */
+  transform: translateY(-2px); /* Angkat input sedikit */
+}
+
+input::placeholder {
+  color: var(--text-gray);
+  opacity: 0.7; /* Buat placeholder lebih transparan */
+}
+
+/* ===== STYLE TOMBOL ===== */
+button {
+  width: 100%;
+  padding: 16px;
+  border-radius: 12px;
+  border: none;
+  font-size: 18px;
+  font-weight: 600;
+  background: linear-gradient(
+    135deg,
+    var(--primary) 0%,
+    var(--primary-dark) 100%
+  );
+  color: white;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden; /* Sembunyikan overflow untuk efek shine */
+}
+
+button:hover {
+  transform: translateY(-3px); /* Angkat tombol saat hover */
+  box-shadow: 0 10px 20px rgba(79, 70, 229, 0.3); /* Tambah bayangan */
+}
+
+button:active {
+  transform: translateY(-1px); /* Efek tekan tombol */
+}
+
+/* Efek shine (cahaya bergerak) pada tombol */
+button::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: left 0.5s; /* Animasi pergerakan shine */
+}
+
+button:hover::after {
+  left: 100%; /* Pindahkan shine ke kanan saat hover */
+}
+
+/* ===== TAMPILAN PITA ===== */
+.tape-container {
+  margin: 30px 0;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.5);
+  border-radius: 15px;
+  border: 1px solid var(--border-color);
+}
+
+.tape-title {
+  text-align: center;
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+  color: var(--text-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.tape-title::before {
+  content: "📺"; /* Emoji TV untuk visualisasi */
+}
+
+.tape-box {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap; /* Bungkus ke baris baru jika perlu */
+  gap: 8px; /* Jarak antar sel */
+  padding: 15px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+  min-height: 80px; /* Tinggi minimum */
+  align-items: center;
+}
+
+/* Style untuk setiap sel di pita */
+.cell {
+  width: 50px;
+  height: 50px;
+  border: 2px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--dark-bg);
+  font-size: 22px;
+  font-weight: bold;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Style untuk sel yang aktif (tempat head berada) */
+.cell.active {
+  border-color: var(--primary);
+  background: linear-gradient(
+    135deg,
+    var(--primary) 0%,
+    var(--primary-dark) 100%
+  );
+  transform: scale(1.1); /* Perbesar sel aktif */
+  box-shadow: 0 5px 15px rgba(79, 70, 229, 0.4);
+  z-index: 1; /* Pastikan di atas sel lain */
+}
+
+/* ===== STYLE LOG PROSES ===== */
+.log-container {
+  margin-top: 25px;
+}
+
+#log {
+  background: rgba(15, 23, 42, 0.7);
+  padding: 20px;
+  height: 250px;
+  overflow-y: auto; /* Scroll vertikal jika konten panjang */
+  border-radius: 15px;
+  font-size: 14px;
+  border: 1px solid var(--border-color);
+  line-height: 1.6;
+  font-family: "Consolas", "Monaco", monospace; /* Font monospace untuk log */
+}
+
+/* Custom Scrollbar */
+#log::-webkit-scrollbar {
+  width: 8px; /* Lebar scrollbar */
+}
+
+#log::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.5);
+  border-radius: 4px;
+}
+
+#log::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 4px;
+}
+
+#log::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-dark);
+}
+
+/* ===== DESAIN RESPONSIF ===== */
+/* Untuk tablet dan layar lebih kecil */
+@media (max-width: 768px) {
+  .container {
+    padding: 20px;
+    margin: 10px;
+  }
+
+  h2 {
+    font-size: 1.8rem; /* Perkecil font judul */
+  }
+
+  input,
+  button {
+    padding: 14px; /* Kurangi padding */
+  }
+
+  .cell {
+    width: 45px;
+    height: 45px;
+    font-size: 20px;
+  }
+
+  .tape-box {
+    gap: 5px;
+    padding: 10px;
+  }
+}
+
+/* Untuk smartphone */
+@media (max-width: 480px) {
+  body {
+    padding: 10px;
+  }
+
+  .container {
+    padding: 15px;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  .cell {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+}
+
+/* ===== ANIMASI ===== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.container {
+  animation: fadeIn 0.5s ease-out; /* Animasi muncul container */
+}
+
+.cell {
+  animation: fadeIn 0.3s ease-out; /* Animasi muncul sel pita */
+}
+
+/* ===== STYLE LOG PROSES ===== */
+.log-info {
+  color: var(--text-light);
+}
+
+.log-step {
+  color: var(--primary);
+  font-weight: bold;
+}
+
+.log-action {
+  color: var(--secondary);
+}
+
+.log-error {
+  color: var(--error);
+}
+
+.log-success {
+  color: var(--success);
+}

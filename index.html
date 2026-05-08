@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simulator Mesin Turing Penghapus Simbol</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+
+    <div class="container">
+      <h2>Simulator Mesin Turing Penghapus Simbol</h2>
+
+      <!-- Input untuk pita -->
+      <div class="input-group">
+        <label for="tapeInput">Masukkan Input Pita:</label>
+        <input id="tapeInput" placeholder="Contoh: 101001" />
+      </div>
+
+      <!-- Input untuk simbol target -->
+      <div class="input-group">
+        <label for="targetSymbol">Simbol yang ingin dihapus:</label>
+        <input id="targetSymbol" placeholder="Contoh: 1" maxlength="1" />
+      </div>
+
+      <!-- Tombol untuk menjalankan simulasi -->
+      <button onclick="runMachine()">🚀 Jalankan Mesin Turing</button>
+
+      <!-- Area untuk visualisasi pita -->
+      <div class="tape-container">
+        <div class="tape-title">Visualisasi Pita Mesin Turing</div>
+        <div class="tape-box" id="tapeBox"></div>
+      </div>
+
+      <!-- Area untuk log proses -->
+      <div class="log-container">
+        <h3 class="log-title">Log Proses Eksekusi</h3>
+        <div id="log"></div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+    
+  </body>
+</html>
